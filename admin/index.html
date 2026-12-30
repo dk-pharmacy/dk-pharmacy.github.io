@@ -467,7 +467,6 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 16px 34px}
 <script src="https://www.gstatic.com/firebasejs/12.6.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/12.6.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/12.6.0/firebase-storage-compat.js"></script>
 <script src="/firebase-config.js"></script>
 <script>
 {
@@ -560,7 +559,7 @@ const pName=k=>POINTS[k]?POINTS[k][L][0]:k;
 const goTo=id=>$(id)?.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});
 
 /* ================= البيانات ================= */
-let db=null,store=null,uid=null,me=null,all={},ready=false,admin={state:"checking"},pend={},filled=false;
+let db=null,uid=null,me=null,all={},ready=false,admin={state:"checking"},pend={},filled=false;
 const route=()=>/\/admin(\/(index\.html)?)?$/.test(location.pathname)?"admin":"ph";
 async function saveRec(id,rec){
   all[id]=rec;if(id===uid)me=rec;if(id===uid&&route()!=="admin"){const c={};for(const o of Object.values(rec.orders||{}))c[o.id]=o.status+"|"+(o.msg?.at||0);ls.set("masar-seen-"+uid,c);ntfBar()}render();
@@ -568,13 +567,23 @@ async function saveRec(id,rec){
 }
 const saveMe=rec=>saveRec(uid,rec);
 function shrink(file,max){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=img.width*k;c.height=img.height*k;c.getContext("2d").drawImage(img,0,0,c.width,c.height);c.toBlob(b=>{URL.revokeObjectURL(img.src);b?res(b):rej(new Error(t("tImg")))},"image/jpeg",.8)};img.onerror=()=>rej(new Error(t("tImg")));img.src=URL.createObjectURL(file)})}
+const FC=new Map(),asked=new Set();
+const fileRef=k=>{const [o,f]=k.split("/");return db.doc("members/"+o+"/files/"+f)};
+const dataURL=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
 async function upload(file,owner){
-  const blob=await shrink(file,1600);
-  const ref=store.ref("members/"+owner+"/"+Date.now().toString(36)+Math.random().toString(36).slice(2,8)+".jpg");
-  await ref.put(blob,{contentType:"image/jpeg"});
-  return{url:await ref.getDownloadURL()};
+  let blob=await shrink(file,1280);
+  if(blob.size>600000)blob=await shrink(file,800);
+  const data=await dataURL(blob),key=owner+"/"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  await fileRef(key).set({data,at:Date.now()});FC.set(key,data);
+  return{file:key};
 }
-const src=p=>typeof p?.url==="string"&&p.url.startsWith("https://firebasestorage.googleapis.com/")?p.url:"";
+const holder=k=>"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' id='"+k+"'/%3E";
+function load(k){
+  if(asked.has(k))return;asked.add(k);
+  fileRef(k).get().then(d=>{const v=d.data()?.data;if(typeof v!=="string"||!v.startsWith("data:image/jpeg;base64,"))return;FC.set(k,v);
+    const h=holder(k);document.querySelectorAll("img").forEach(i=>{if(i.getAttribute("src")===h)i.src=v})}).catch(()=>asked.delete(k));
+}
+const src=p=>{const k=p?.file;if(typeof k!=="string"||!/^[\w-]+\/\w+$/.test(k))return"";if(FC.has(k))return FC.get(k);load(k);return holder(k)};
 const pick2=(key,label)=>`<div class="row"><span class="btn ghost file">${I("upload")}${t("upload")}<input type="file" accept="image/*" data-up="${esc(key)}" aria-label="${esc(label)}"></span><span class="btn ghost file">${I("camera")}${t("camera")}<input type="file" accept="image/*" capture="environment" data-up="${esc(key)}" aria-label="${esc(label)}"></span></div>`;
 
 /* ================= عرض ================= */
@@ -705,7 +714,7 @@ async function checkAdmin(){
 async function enterAdmin(){
   if(route()!=="admin"||!ready)return;
   if(admin.state==="checking"||admin.state==="denied")await checkAdmin();
-  if(admin.state==="open"&&!admin.sub)admin.sub=db.collection("members").onSnapshot(s=>{all={};s.docs.forEach(d=>all[d.id]=d.data());render()},()=>{admin.state="denied";render()});
+  if(admin.state==="open"&&!admin.sub)admin.sub=db.collection("members").onSnapshot(s=>{all={};s.docs.forEach(d=>{const r=d.data();for(const o of Object.values(r.orders||{}))o.status=Math.min(7,Math.max(1,parseInt(o.status)||1));all[d.id]=r});render()},()=>{admin.state="denied";render()});
   render();
 }
 
@@ -822,7 +831,7 @@ applyLang();
     firebase.initializeApp(window.FIREBASE_CONFIG);
     const auth=firebase.auth();
     const user=await new Promise((res,rej)=>{const off=auth.onAuthStateChanged(u=>{off();res(u)},rej)})||(await auth.signInAnonymously()).user;
-    uid=user.uid;db=firebase.firestore();db.settings({ignoreUndefinedProperties:true,merge:true});store=firebase.storage();
+    uid=user.uid;db=firebase.firestore();db.settings({ignoreUndefinedProperties:true,merge:true});
   }catch(e){db=null;toast(t("tNet"),"lock");return}
   $("mode").classList.add("live");$("mode").lastChild.textContent=t("live");
   db.doc("members/"+uid).onSnapshot(s=>{me=s.exists?s.data():null;ready=true;render();watchOrders();enterAdmin()},()=>{toast(t("tNet"),"lock")});
