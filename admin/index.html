@@ -567,10 +567,21 @@ const goTo=id=>$(id)?.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"}
 
 /* ================= البيانات ================= */
 let db=null,uid=null,me=null,all={},ready=false,admin={state:"checking"},pend={},filled=false;
+let errLeft=5;const errQ=[];
+function logErr(m){if(errLeft<=0)return;errLeft--;errQ.push({m:String(m).slice(0,400),page:location.pathname.slice(0,90),ua:navigator.userAgent.slice(0,290),at:Date.now()});flushErr()}
+function flushErr(){while(db&&errQ.length)db.collection("errors").add(errQ.shift()).catch(()=>{})}
+addEventListener("error",e=>logErr(e.message||"error"));
+addEventListener("unhandledrejection",e=>logErr(e.reason&&e.reason.message||e.reason));
+function logEv(a){if(db&&uid&&route()!=="admin")db.collection("events").add({uid,a:String(a).slice(0,190),at:Date.now()}).catch(()=>{})}
+function countVisit(){
+  if(route()==="admin"||ss.get("masar-counted"))return;ss.set("masar-counted","1");logEv("فتح الموقع");
+  const d=new Date().toLocaleDateString("en-CA"),inc=firebase.firestore.FieldValue.increment,first=ls.get("masar-day","")!==d;ls.set("masar-day",d);
+  db.doc("stats/"+d).set({visits:inc(1),visitors:inc(first?1:0)},{merge:true}).catch(()=>{});
+}
 const route=()=>/\/admin(\/(index\.html)?)?$/.test(location.pathname)?"admin":"ph";
 async function saveRec(id,rec){
   all[id]=rec;if(id===uid)me=rec;if(id===uid&&route()!=="admin"){const c={};for(const o of Object.values(rec.orders||{}))c[o.id]=o.status+"|"+(o.msg?.at||0);ls.set("masar-seen-"+uid,c);ntfBar()}render();
-  try{await db.doc("members/"+id).set(rec)}catch(e){toast(t("tSave")+": "+e.message,"lock")}
+  try{await db.doc("members/"+id).set(rec)}catch(e){logErr("save: "+e.message);toast(t("tSave")+": "+e.message,"lock")}
 }
 const saveMe=rec=>saveRec(uid,rec);
 function shrink(file,max){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=img.width*k;c.height=img.height*k;c.getContext("2d").drawImage(img,0,0,c.width,c.height);c.toBlob(b=>{URL.revokeObjectURL(img.src);b?res(b):rej(new Error(t("tImg")))},"image/jpeg",.8)};img.onerror=()=>rej(new Error(t("tImg")));img.src=URL.createObjectURL(file)})}
@@ -780,7 +791,7 @@ $("fOrder").onsubmit=e=>{e.preventDefault();
   const dd={...(me?.docs||{}),...pend},miss=DOCS.filter(([x])=>!src(dd[x]));if(miss.length){goTo("docs");return toast(t("tDocs")(miss.map(([x])=>t(x)).join("، ")),"image")}
   const base=me||{orders:{},docs:{}};let id=newId();while(base.orders?.[id])id=newId();
   saveMe({...base,name,reg,phone,docs:{...base.docs,...pend},orders:{...base.orders,[id]:{id,svc:k,service,sub,note:$("oNote").value.trim(),status:1,created:Date.now()}}});
-  pend={};$("oNote").value="";$("oOther").value="";document.querySelectorAll("[name=svc]").forEach(r=>r.checked=false);
+  logEv("قدّم طلب "+id+" · "+(service||k)+(sub?" ("+sub+")":""));pend={};$("oNote").value="";$("oOther").value="";document.querySelectorAll("[name=svc]").forEach(r=>r.checked=false);
   const b=$("sendB");b.classList.add("sent");b.innerHTML=`<span>${t("sentOk")}</span>${I("check")}<span class="ring"></span>`;
   setTimeout(()=>{b.classList.remove("sent");b.innerHTML=`<span>${t("send")}</span>${I("send")}`},2200);
   toast(t("tSent")(id),"send");if(canN&&Notification.permission==="default")Notification.requestPermission().then(ntfBar).catch(()=>{});steps();setTimeout(()=>goTo("s-req"),700);
@@ -792,6 +803,7 @@ document.addEventListener("change",async e=>{
   const i=k.indexOf(":"),kind=k.slice(0,i),id=k.slice(i+1);toast(t("tUp"),"upload");
   try{const owner=kind==="mshot"||kind==="union"?id.split("|")[0]:uid;
     const p=await upload(e.target.files[0],owner);
+    if(kind==="doc")logEv("رفع صورة: "+T.ar[id]);if(kind==="pay")logEv("رفع إيصال السداد لطلب "+id);
     if(kind==="doc"){if(me?.name)await saveMe({...me,docs:{...me.docs,[id]:p}});else{pend[id]=p;renderPh()}}
     if(kind==="pay"||kind==="sms"){const o={...me.orders[id],[kind==="pay"?"payReceipt":"paySms"]:p};
       const done=!!o.payReceipt;if(done){o.status=4;o.paidAt=Date.now()}
@@ -799,7 +811,7 @@ document.addEventListener("change",async e=>{
     if(kind==="mshot"){const [rid,oid]=id.split("|");setOrder(rid,oid,{mgrShot:p,verify:null});e.target.value="";toast(t("tUpOk"));return}
     if(kind==="union"){const [rid,oid]=id.split("|");setOrder(rid,oid,{unionReceipt:p,status:5,confirmedAt:Date.now()})}
     toast(t("tUpOk"));
-  }catch(err){toast(err.message||t("tImg"),"image")}
+  }catch(err){logErr("upload: "+err.message);toast(err.message||t("tImg"),"image")}
   e.target.value="";
 });
 document.addEventListener("click",e=>{
@@ -816,7 +828,7 @@ document.addEventListener("click",e=>{
   if(d.msg){const [rid,id]=d.msg.split("|"),x=$("ms"+d.u).value.trim();if(!x)return toast(t("msgMiss"),"pen");setOrder(rid,id,{msg:{text:x,at:Date.now()}});toast(t("msgDone"),"send")}
   if(d.qm){$("ms"+d.qm).value=b.textContent;$("ms"+d.qm).focus()}
   if(d.cancel){if(!confirm(t("cancelQ")))return;const [rid,id]=d.cancel.split("|");setOrder(rid,id,{status:7,cancelled:true,closedAt:Date.now(),msg:{text:t("cancelMsg"),at:Date.now()}});toast(t("cancelDone"),"x")}
-  if(d.recv){const p=d.recv.split("|");if(p.length===2)setOrder(p[0],p[1],{status:7,receivedAt:Date.now()});else saveMe({...me,orders:{...me.orders,[p[0]]:{...me.orders[p[0]],status:7,receivedAt:Date.now()}}});toast(t("tClosed"))}
+  if(d.recv){const p=d.recv.split("|");if(p.length===1)logEv("أكد استلام طلب "+p[0]);if(p.length===2)setOrder(p[0],p[1],{status:7,receivedAt:Date.now()});else saveMe({...me,orders:{...me.orders,[p[0]]:{...me.orders[p[0]],status:7,receivedAt:Date.now()}}});toast(t("tClosed"))}
 });
 $("fLock").onsubmit=async e=>{e.preventDefault();if(!ready)return toast(t("tWait"),"clock");
   try{await db.doc("admins/"+uid).set({code:$("pw").value,at:Date.now()})}
@@ -842,6 +854,7 @@ const addScript=u=>new Promise((res,rej)=>{const e=document.createElement("scrip
     const user=await new Promise((res,rej)=>{const off=auth.onAuthStateChanged(u=>{off();res(u)},rej)})||(await auth.signInAnonymously()).user;
     uid=user.uid;db=firebase.firestore();db.settings({ignoreUndefinedProperties:true,merge:true});
   }catch(e){db=null;toast(t("tNet"),"lock");return}
+  flushErr();countVisit();
   $("mode").classList.add("live");$("mode").lastChild.textContent=t("live");
   db.doc("members/"+uid).onSnapshot(s=>{me=s.exists?s.data():null;ready=true;render();watchOrders();enterAdmin()},()=>{toast(t("tNet"),"lock")});
 })();
