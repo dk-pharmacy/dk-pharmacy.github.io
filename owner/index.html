@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>متابعة الموقع</title>
+<link rel="icon" href="/logo.png">
+<style>
+@font-face{font-family:Camel;src:url(/fonts/tyc-regular.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Camel;src:url(/fonts/tyc-bold.woff2) format("woff2");font-weight:700 900;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#07141c;color:#fff;font:16px/1.65 Camel,Tahoma,sans-serif;color-scheme:dark}
+main{max-width:860px;margin:auto;padding:20px 14px 40px}
+h1{font-size:26px;margin:0 0 14px}h2{font-size:19px;margin:24px 0 8px}
+.hide{display:none}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.c{background:#0f2230;border:1px solid #1d3547;border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.g .c{margin:0}.c b{display:block;font-size:28px;line-height:1.3}.c small,.mut{color:#a9bfb6;font-size:13px}
+input,button{font:inherit;border-radius:12px;padding:11px 14px;border:1px solid #2a465a;background:#0f2230;color:#fff}
+button{background:#1f7a55;cursor:pointer;border:0}
+input{width:100%;margin:8px 0}
+.bar{height:10px;background:#1d3547;border-radius:9px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:#3cc07f}
+.ph{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.ph img{width:96px;height:96px;object-fit:cover;border-radius:10px}
+.err{border-color:#7a2b36}
+a{color:#9fe3c0}
+</style>
+</head>
+<body>
+<main>
+<h1>متابعة الموقع</h1>
+<form id="login" class="c">
+  <label for="pw">باسورد صاحب الموقع</label>
+  <input id="pw" type="password" dir="ltr" required autocomplete="current-password">
+  <button>دخول</button>
+  <p id="msg" class="mut">جاري الاتصال…</p>
+</form>
+<div id="dash" class="hide">
+  <button id="refresh">تحديث</button> <button id="out">قفل</button>
+  <h2>الزيارات</h2><div class="g" id="visits"></div>
+  <h2>مين دخل وعمل إيه</h2><div id="people"></div>
+  <h2>الطلبات</h2><div class="g" id="orders"></div>
+  <h2>المساحة المجانية (تقديرية)</h2><div class="c" id="space"></div>
+  <h2>أعطال حصلت للزوار</h2><div id="errors"></div>
+  <h2>كل الطلبات</h2><div id="list"></div>
+  <h2>روابط</h2>
+  <div class="c">
+    <a href="/admin/">صفحة المدير</a><br>
+    <a target="_blank" rel="noopener" href="https://console.firebase.google.com/project/dk-pharma-df013/firestore/databases/-default-/usage">الاستهلاك الفعلي في Firebase</a><br>
+    <a target="_blank" rel="noopener" href="https://status.firebase.google.com/">حالة خدمات Firebase</a><br>
+    <a target="_blank" rel="noopener" href="https://www.githubstatus.com/">حالة GitHub</a>
+  </div>
+</div>
+</main>
+<script src="/firebase-config.js"></script>
+<script>
+const $=i=>document.getElementById(i);
+const ST=["","تم التقديم","جاري الاستعلام","مطلوب السداد","جاري تأكيد السداد","جاري التنفيذ","جاهز للاستلام","تم الاستلام"];
+const SV={gen:"اشتراك النقابة العامة",sub:"اشتراك النقابة الفرعية",cardG:"كارنيه عام",cardB:"كارنيه فرعي",medFirst:"مشروع العلاج – أول مرة",medRenew:"مشروع العلاج – تجديد"};
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+const card=(n,label)=>{const d=el("div",null,"c");d.append(el("b",n),el("small",label));return d};
+const day=back=>new Date(Date.now()-back*864e5).toLocaleDateString("en-CA");
+const when=x=>x?new Date(+x).toLocaleString("ar-EG",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}):"";
+let db=null,uid=null;
+
+function photo(ref,box){
+  const k=ref&&ref.file;
+  if(typeof k!=="string"||!/^[\w-]+\/\w+$/.test(k))return;
+  const [o,f]=k.split("/"),img=el("img");img.alt="صورة";box.append(img);
+  db.doc("members/"+o+"/files/"+f).get().then(d=>{const v=d.data()&&d.data().data;if(typeof v==="string"&&v.startsWith("data:image/jpeg;base64,"))img.src=v});
+}
+
+function render(data){
+  const {stats,members,errors,events}=data;
+  const who={};for(const v of events)(who[v.uid]=who[v.uid]||[]).push(v);
+  $("people").replaceChildren(...(events.length?Object.entries(who).map(([id,ev])=>{
+    const m=members.find(x=>x.id===id),d=el("div",null,"c");
+    d.append(el("b",m&&m.name?m.name:"زائر لسه ما قدمش طلب ("+String(id).slice(0,5)+")"));
+    if(m&&m.name)d.append(el("div","موبايل "+(m.phone||"")+" · قيد "+(m.reg||"")));
+    d.append(el("small","آخر حركة: "+when(ev[0].at)));
+    for(const v of ev.slice(0,15))d.append(el("div",when(v.at)+" — "+v.a,"mut"));
+    return d;
+  }):[el("div","لسه مفيش حركة متسجلة.","c")]));
+  const sum=(n,key)=>Array.from({length:n},(_,i)=>+(stats[day(i)]||{})[key]||0).reduce((a,b)=>a+b,0);
+  $("visits").replaceChildren(card(sum(1,"visits"),"زيارات النهارده"),card(sum(7,"visits"),"آخر 7 أيام"),card(sum(30,"visits"),"آخر 30 يوم"),card(sum(30,"visitors"),"أجهزة في 30 يوم (يومياً)"));
+  const list=[];let files=0;
+  for(const m of members){
+    files+=Object.keys(m.docs||{}).length;
+    for(const o of Object.values(m.orders||{})){
+      files+=["payReceipt","paySms","mgrShot","unionReceipt"].filter(k=>o[k]).length;
+      list.push({o,m});
+    }
+  }
+  list.sort((a,b)=>(+b.o.created||0)-(+a.o.created||0));
+  const count=f=>list.filter(x=>f(+x.o.status)).length;
+  $("orders").replaceChildren(card(members.length,"صيادلة"),card(list.length,"كل الطلبات"),card(count(s=>s<=2),"جديدة"),card(count(s=>s>2&&s<6),"شغالين عليها"),card(count(s=>s===6),"مستنية الاستلام"),card(count(s=>s===7),"مقفولة"));
+  const mb=Math.round(files*0.25),pct=Math.min(100,mb/1024*100);
+  const bar=el("div",null,"bar"),fill=el("i");fill.style.width=pct+"%";bar.append(fill);
+  $("space").replaceChildren(el("div",files+" صورة ≈ "+mb+" ميجا من 1024 ("+pct.toFixed(1)+"%)"),bar);
+  $("errors").replaceChildren(...(errors.length?errors.map(e=>{const d=el("div",null,"c err");const m=el("div",e.m);m.dir="auto";d.append(m,el("small",when(e.at)+" · "+e.page+" · "+(/Mobi|Android|iPhone/.test(e.ua)?"موبايل":"كمبيوتر")));return d}):[el("div","مفيش أعطال متسجلة.","c")]));
+  $("list").replaceChildren(...(list.length?list.map(({o,m})=>{
+    const d=el("div",null,"c");
+    d.append(el("div",(m.name||"")+" · "+(m.phone||"")+" · قيد "+(m.reg||"")),el("div",(SV[o.svc]||o.service||"")+" · "+(o.cancelled?"ملغي":ST[+o.status]||"")),el("small","طلب "+o.id+" · "+when(o.created)+(o.amount?" · "+o.amount+" جنيه":"")));
+    const btn=el("button","شوف الصور"),box=el("div",null,"ph");
+    btn.onclick=()=>{btn.remove();[...Object.values(m.docs||{}),o.payReceipt,o.paySms,o.mgrShot,o.unionReceipt].forEach(r=>photo(r,box))};
+    d.append(el("br"),btn,box);return d;
+  }):[el("div","لسه مفيش طلبات.","c")]));
+}
+
+async function refresh(){
+  try{
+    const [s,m,e,v]=await Promise.all([db.collection("stats").get(),db.collection("members").get(),db.collection("errors").orderBy("at","desc").limit(30).get(),db.collection("events").orderBy("at","desc").limit(200).get()]);
+    const stats={};s.docs.forEach(d=>stats[d.id]=d.data());
+    render({stats,members:m.docs.map(d=>({...d.data(),id:d.id})),errors:e.docs.map(d=>d.data()),events:v.docs.map(d=>d.data())});
+    $("login").classList.add("hide");$("dash").classList.remove("hide");
+  }catch(err){$("msg").textContent="تعذر تحميل البيانات: "+err.code}
+}
+
+$("login").onsubmit=async e=>{e.preventDefault();if(!db)return;
+  try{await db.doc("owners/"+uid).set({code:$("pw").value,at:Date.now()})}
+  catch(err){$("msg").textContent=err.code==="permission-denied"?"كلمة السر غلط":"تعذر الاتصال";return}
+  $("pw").value="";$("msg").textContent="";refresh();
+};
+$("refresh").onclick=refresh;
+$("out").onclick=async()=>{try{await db.doc("owners/"+uid).delete()}catch{}location.reload()};
+
+const addScript=u=>new Promise((res,rej)=>{const e=document.createElement("script");e.src=u;e.onload=res;e.onerror=rej;document.head.appendChild(e)});
+(async()=>{
+  const V="https://www.gstatic.com/firebasejs/12.6.0/firebase-";
+  try{
+    await addScript(V+"app-compat.js");await Promise.all([addScript(V+"auth-compat.js"),addScript(V+"firestore-compat.js")]);
+    firebase.initializeApp(window.FIREBASE_CONFIG);
+    const auth=firebase.auth();
+    const user=await new Promise((res,rej)=>{const off=auth.onAuthStateChanged(u=>{off();res(u)},rej)})||(await auth.signInAnonymously()).user;
+    uid=user.uid;db=firebase.firestore();$("msg").textContent="";
+    if((await db.doc("owners/"+uid).get()).exists)refresh();
+  }catch{$("msg").textContent="تعذر الاتصال، حدّث الصفحة"}
+})();
+</script>
+</body>
+</html>
