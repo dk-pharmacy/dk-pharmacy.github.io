@@ -317,6 +317,16 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 16px 34px}
 @keyframes zoom{from{transform:scale(.94);opacity:0}}
 @keyframes toast{from{transform:translateY(16px);opacity:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.nm .w>span,.kick,.lead,.hbtns{opacity:1}.mark .rt{stroke-dashoffset:0}}
+@media (max-width:820px),(pointer:coarse){
+*,*::before,*::after{animation:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.blob,.scrim,.slab::after,.send::before{display:none}
+body{background-attachment:scroll}
+.hero{-webkit-mask-image:none;mask-image:none}
+.mark{filter:none}
+.rv,.rv.in,.slab,.br.in{opacity:1;transform:none;transition:none}
+.nm .w>span,.kick,.lead,.hbtns{opacity:1}
+.mark .rt{stroke-dashoffset:0}
+}
 </style>
 </head>
 <body>
@@ -464,9 +474,6 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 16px 34px}
 <div id="zoom" class="hide"><img alt=""></div>
 <div id="toast" class="hide" role="status"></div>
 
-<script src="https://www.gstatic.com/firebasejs/12.6.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/12.6.0/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore-compat.js"></script>
 <script src="/firebase-config.js"></script>
 <script>
 {
@@ -826,8 +833,10 @@ addEventListener("keydown",e=>{if(e.key==="Escape")$("zoom").classList.add("hide
 
 /* ================= البداية ================= */
 applyLang();
+const addScript=u=>new Promise((res,rej)=>{const e=document.createElement("script");e.src=u;e.onload=res;e.onerror=rej;document.head.appendChild(e)});
 (async()=>{
   try{
+    await addScript("https://www.gstatic.com/firebasejs/12.6.0/firebase-app-compat.js");await Promise.all([addScript("https://www.gstatic.com/firebasejs/12.6.0/firebase-auth-compat.js"),addScript("https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore-compat.js")]);
     firebase.initializeApp(window.FIREBASE_CONFIG);
     const auth=firebase.auth();
     const user=await new Promise((res,rej)=>{const off=auth.onAuthStateChanged(u=>{off();res(u)},rej)})||(await auth.signInAnonymously()).user;
