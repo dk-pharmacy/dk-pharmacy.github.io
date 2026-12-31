@@ -480,11 +480,11 @@ body{background-attachment:scroll}
 /* ================= النصوص بلغتين ================= */
 const T={
 ar:{kick:"Pharmacists Syndicate Services",heroName:"خدمات نقابة الصيادلة",heroP:"قدّم طلبك من موبايلك في دقيقة، ادفع وارفع الإيصال، وتابع طلبك لحد ما تستلمه من أقرب فرع.",startBtn:"ابدأ طلبك",track:"متابعة طلبي",noOrd:"لسه ما قدمتش أي طلب. أول ما تقدّم، هتلاقي طلبك هنا وتتابعه خطوة بخطوة.",myReq:"طلباتي",
-formT:"قدّم طلبك",formP:"3 خطوات بسيطة، وفي الآخر اضغط إرسال.",f1:"بياناتك",f2:"الخدمة",f3:"المستندات",f2l:"اختار الخدمة",f2h:"اضغط على الخدمة اللي محتاجها.",f3l:"صور المستندات",f3h:"اضغط على المربع وارفع الصورة أو صوّرها. بترفعها مرة واحدة بس.",
+formT:"قدّم طلبك",formP:"3 خطوات بسيطة، وفي الآخر اضغط إرسال.",f1:"بياناتك",f2:"الخدمة",f3:"المستندات",f2l:"اختار الخدمات",f2h:"اضغط على كل خدمة محتاجها، وتقدر تختار أكتر من واحدة.",f3l:"صور المستندات",f3h:"اضغط على المربع وارفع الصورة أو صوّرها. بترفعها مرة واحدة بس.",
 name:"الاسم بالكامل",regNo:"رقم القيد",phone:"رقم الموبايل",first:"أول مرة",renew:"تجديد",brT:"فروعنا",brP:"هتستلم طلبك من واحد من الفروع دي.",foot:"خدمات نقابة الصيادلة · متابعة الطلبات",
 tReq:"طلباتي",reqP:"كل طلب ووصل لحد فين.",nT:"فعّل الإشعارات",nP:"عشان يوصلك إشعار أول ما المدير يحدّث طلبك.",nOn:"تفعيل",nOk:"الإشعارات اتفعّلت",nNo:"المتصفح مش سامح بالإشعارات هنا",nTitle:"خدمات نقابة الصيادلة",nMsg:(id,st)=>`طلب رقم ${id}: ${st}`,
 gen:"سداد اشتراك النقابة العامة",sub:"سداد اشتراك النقابة الفرعية",cardG:"تجديد كارنيه عام",cardB:"تجديد كارنيه فرعي",med:"اشتراك مشروع العلاج",medFirst:"مشروع العلاج – أول مرة",medRenew:"مشروع العلاج – تجديد",other:"خدمة أخرى",
-otherPh:"اكتب الخدمة المطلوبة",note:"ملاحظة (اختياري)",chosen:"الخدمة المختارة",send:"إرسال الطلب",sentOk:"تم الإرسال",
+otherPh:"اكتب الخدمة المطلوبة",note:"ملاحظة (اختياري)",chosen:"الخدمات المختارة",send:"إرسال الطلب",sentOk:"تم الإرسال",
 st:["","تم التقديم","جاري الاستعلام","مطلوب السداد","جاري تأكيد السداد","جاري التنفيذ","جاهز للاستلام","تم الاستلام"],
 order:"طلب رقم",step:(a,b)=>`المرحلة ${a} من ${b}`,amountDue:"المبلغ المطلوب",egp:"جنيه",payHint:"ادفع بفوري أو إنستاباي، وبعدين ارفع صورة الإيصال.",upload:"ارفع صورة",camera:"تصوير",tapUp:"اضغط للرفع",change:"اضغط للتغيير",
 waitCheck:"وصلنا الإيصال، وجاري مراجعته.",readyT:n=>`طلبك رقم ${n} جاهز للاستلام`,at:"من",daysW:n=>n?` · مستني من ${n} يوم`:"",received:"استلمت الطلب",
@@ -504,11 +504,11 @@ stats:["جديدة","مطلوب سداد","سداد للتأكيد","جاري ا
 confirmP:"راجع إيصال الصيدلي، وارفع إيصال النقابة لتأكيد السداد:",pickup:"مكان الاستلام",markReady:"جاهز للاستلام",readyFor:n=>`جاهز من ${n} يوم – بيوصله تذكير كل يوم لحد ما يستلم.`,markCol:"تسجيل الاستلام",noDocs:"لم يرفع مستندات بعد",reqs:n=>`${n} طلب`,find:"الطلبات",findP:"ابحث أو اختار نوع الطلبات اللي عايز تشوفها.",next:"الخطوة الجاية",
 pwWrong:"كلمة السر غلط",pwShort:"كلمة السر لازم 6 حروف على الأقل",pwMis:"كلمتين السر مش زي بعض",notAllowed:"حسابك مش مسموح له بده",hiMgr:"أهلاً بيك",amtMiss:"اكتب المبلغ",amtSent:"اتبعت المبلغ للصيدلي",readySent:"الصيدلي هيعرف إن طلبه جاهز",none:"مفيش طلبات هنا. كله تمام."},
 en:{kick:"خدمات نقابة الصيادلة",heroName:"Pharmacists Syndicate Services",heroP:"Submit a request from your phone in a minute, pay and upload the receipt, and follow it until you collect it from the nearest branch.",startBtn:"Start a request",track:"Track my request",noOrd:"No requests yet. Once you submit one, you can follow it here step by step.",myReq:"My requests",
-formT:"Submit a request",formP:"Three simple steps, then press submit.",f1:"Your details",f2:"Service",f3:"Documents",f2l:"Choose a service",f2h:"Tap the service you need.",f3l:"Document photos",f3h:"Tap a box to upload or take a photo. You only do this once.",
+formT:"Submit a request",formP:"Three simple steps, then press submit.",f1:"Your details",f2:"Service",f3:"Documents",f2l:"Choose services",f2h:"Tap every service you need. You can pick more than one.",f3l:"Document photos",f3h:"Tap a box to upload or take a photo. You only do this once.",
 name:"Full name",regNo:"Reg. no.",phone:"Mobile number",first:"First time",renew:"Renewal",brT:"Our branches",brP:"You'll collect your request from one of these branches.",foot:"Pharmacists Syndicate Services · request tracking",
 tReq:"My requests",reqP:"Every request and where it stands.",nT:"Turn on notifications",nP:"Get notified as soon as the manager updates your request.",nOn:"Turn on",nOk:"Notifications are on",nNo:"This browser doesn't allow notifications here",nTitle:"Pharmacists Syndicate Services",nMsg:(id,st)=>`Request ${id}: ${st}`,
 gen:"General syndicate subscription",sub:"Branch syndicate subscription",cardG:"General card renewal",cardB:"Branch card renewal",med:"Medical scheme",medFirst:"Medical scheme – first time",medRenew:"Medical scheme – renewal",other:"Other service",
-otherPh:"Describe the service you need",note:"Note (optional)",chosen:"Selected service",send:"Submit request",sentOk:"Submitted",
+otherPh:"Describe the service you need",note:"Note (optional)",chosen:"Selected services",send:"Submit request",sentOk:"Submitted",
 st:["","Submitted","Under review","Payment due","Verifying payment","In progress","Ready for pickup","Collected"],
 order:"Request",step:(a,b)=>`Step ${a} of ${b}`,amountDue:"Amount due",egp:"EGP",payHint:"Pay via Fawry or InstaPay, then upload a photo of the receipt.",upload:"Upload",camera:"Take photo",tapUp:"Tap to upload",change:"Tap to replace",
 waitCheck:"Receipt received — being verified.",readyT:n=>`Request ${n} is ready for pickup`,at:"at",daysW:n=>n?` · waiting ${n} day${n>1?"s":""}`:"",received:"I've collected it",
@@ -560,7 +560,8 @@ const toast=(m,ic="check")=>{const e=$("toast");e.innerHTML=I(ic)+"<span></span>
 const seen=new Set(),isNew=k=>seen.has(k)?"":(seen.add(k)," new");
 const newId=()=>{const d=new Date();return String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,"0")+"-"+(Math.floor(Math.random()*9000)+1000)};
 const svOf=o=>SV.find(s=>s.k===o.svc)||SV.find(s=>s.ar&&s.ar===o.service&&(s.sub||"")===(o.sub||""))||null;
-const svcName=o=>{const s=svOf(o);return s&&s.k!=="other"?t(s.k):esc(o.service||"")};
+const svcKeys=o=>Array.isArray(o.svcs)?o.svcs.filter(k=>SV.some(s=>s.k===k)):[];
+const svcName=o=>{const ks=svcKeys(o);if(ks.length>1)return ks.map(k=>k==="other"?esc(o.other||t("other")):t(k)).join(" + ");const s=svOf(o);return s&&s.k!=="other"?t(s.k):esc(o.service||"")};
 const svcIc=o=>svOf(o)?.ic||"pen";
 const pName=k=>POINTS[k]?POINTS[k][L][0]:k;
 const goTo=id=>$(id)?.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});
@@ -614,9 +615,9 @@ function applyLang(){
   $("mode").lastChild.textContent=db?t("live"):t("demo");
   const nm=$("nm");nm.classList.remove("shine");nm.innerHTML=t("heroName").split(" ").map((w,i)=>`<span class="w"><span style="--i:${i}">${esc(w)}</span></span>`).join("");
   clearTimeout(applyLang.h);applyLang.h=setTimeout(()=>nm.classList.add("shine"),1600);
-  const sel=document.querySelector("[name=svc]:checked")?.value;
-  $("tiles").innerHTML=TILES.map(([k,ic])=>`<label class="tile"><input type="radio" name="svc" value="${k}"><span class="ti">${I(ic)}</span><span>${t(k)}</span></label>`).join("");
-  if(sel)document.querySelector(`[name=svc][value="${sel}"]`).checked=true;
+  const sel=[...document.querySelectorAll("[name=svc]:checked")].map(x=>x.value);
+  $("tiles").innerHTML=TILES.map(([k,ic])=>`<label class="tile"><input type="checkbox" name="svc" value="${k}"><span class="ti">${I(ic)}</span><span>${t(k)}</span></label>`).join("");
+  for(const v of sel)document.querySelector(`[name=svc][value="${v}"]`).checked=true;
   $("locs").innerHTML=Object.entries(POINTS).map(([k,p],i)=>`<article class="br rv tilt" style="transition-delay:${i*.12}s"><div class="mp">${roads}<span class="pin">${I("pin")}</span><span class="sh"></span></div><div class="bd"><div class="hd"><span class="code">${k}</span><b>${p[L][0]}</b></div><span class="addr">${I("pin")}${p[L][1]}</span><a class="btn ghost" href="${p.map}" target="_blank" rel="noopener">${I("map")}${t("openMap")}</a></div></article>`).join("");
   observe();seen.clear();render();
 }
@@ -653,19 +654,19 @@ function renderPh(){
   $("reminders").innerHTML=mine.filter(o=>o.status==6).map(o=>`<div class="alert" role="status"><span class="ib">${I("bell")}</span><div><b>${t("readyT")(esc(o.id))}</b>${svcName(o)} · ${t("at")} ${esc(pName(o.point))} (${esc(o.point)})${t("daysW")(days(o.readyAt))} · ${mapLink(o.point)}<p style="margin:10px 0 0"><button class="ok sm" data-recv="${esc(o.id)}">${I("check")}${t("received")}</button></p></div></div>`).join("");
   steps();
 }
-function svcVal(){const v=document.querySelector("[name=svc]:checked")?.value;return v==="med"?document.querySelector("[name=med]:checked").value:v}
+function svcVals(){return [...document.querySelectorAll("[name=svc]:checked")].map(x=>x.value==="med"?document.querySelector("[name=med]:checked").value:x.value)}
 function steps(){
-  const ph=$("rPhone").value.replace(/\D/g,""),v=svcVal();
+  const ph=$("rPhone").value.replace(/\D/g,""),v=svcVals();
   const s1=!!($("rName").value.trim()&&$("rReg").value.trim()&&/^01\d{9}$/.test(ph));
-  const s2=!!v&&(v!=="other"||!!$("oOther").value.trim());
+  const s2=!!v.length&&(!v.includes("other")||!!$("oOther").value.trim());
   const docs={...(me?.docs||{}),...pend},s3=DOCS.every(([k])=>src(docs[k]));
   const D=[s1,s2,s3],cur=D.indexOf(false);
   let p=0;if(s1)p=.5;if(s1&&s2)p=1;
   $("stp").style.setProperty("--p",p);
   [...$("stp").querySelectorAll("li")].forEach((li,i)=>{li.classList.toggle("done",D[i]);li.classList.toggle("on",i===cur)});
-  $("medBox").classList.toggle("open",document.querySelector("[name=svc]:checked")?.value==="med");
-  $("otherBox").classList.toggle("open",v==="other");
-  $("pick").textContent=!v?"—":v==="other"?($("oOther").value.trim()||t("other")):t(v);
+  $("medBox").classList.toggle("open",!!document.querySelector("[name=svc][value=med]:checked"));
+  $("otherBox").classList.toggle("open",v.includes("other"));
+  $("pick").textContent=v.map(k=>k==="other"?($("oOther").value.trim()||t("other")):t(k)).join(" + ")||"—";
 }
 
 /* ----- manager ----- */
@@ -785,13 +786,14 @@ $("fOrder").onsubmit=e=>{e.preventDefault();
   const name=$("rName").value.trim(),reg=$("rReg").value.trim(),phone=$("rPhone").value.replace(/\D/g,"");
   if(!name||!reg){$(name?"rReg":"rName").focus();return toast(t("tName"),"user")}
   if(!/^01\d{9}$/.test(phone)){$("rPhone").focus();return toast(t("tPhone"),"phone")}
-  const k=svcVal();if(!k){goTo("tiles");return toast(t("tSvc"),"list")}
-  const s=SV.find(x=>x.k===k);let service=s.ar||"",sub=s.sub||"";
-  if(k==="other"){service=$("oOther").value.trim();if(!service){$("oOther").focus();return toast(t("tOther"),"pen")}}
+  const ks=svcVals();if(!ks.length){goTo("tiles");return toast(t("tSvc"),"list")}
+  const other=ks.includes("other")?$("oOther").value.trim():"";if(ks.includes("other")&&!other){$("oOther").focus();return toast(t("tOther"),"pen")}
+  const list=ks.map(k=>SV.find(x=>x.k===k));
+  const service=list.map(x=>x.k==="other"?other:(x.ar||"")+(list.length>1&&x.sub?" ("+x.sub+")":"")).join(" + "),sub=list.length>1?"":list[0].sub||"";
   const dd={...(me?.docs||{}),...pend},miss=DOCS.filter(([x])=>!src(dd[x]));if(miss.length){goTo("docs");return toast(t("tDocs")(miss.map(([x])=>t(x)).join("، ")),"image")}
   const base=me||{orders:{},docs:{}};let id=newId();while(base.orders?.[id])id=newId();
-  saveMe({...base,name,reg,phone,docs:{...base.docs,...pend},orders:{...base.orders,[id]:{id,svc:k,service,sub,note:$("oNote").value.trim(),status:1,created:Date.now()}}});
-  logEv("قدّم طلب "+id+" · "+(service||k)+(sub?" ("+sub+")":""));pend={};$("oNote").value="";$("oOther").value="";document.querySelectorAll("[name=svc]").forEach(r=>r.checked=false);
+  saveMe({...base,name,reg,phone,docs:{...base.docs,...pend},orders:{...base.orders,[id]:{id,svc:ks.join("+"),svcs:ks,other,service,sub,note:$("oNote").value.trim(),status:1,created:Date.now()}}});
+  logEv("قدّم طلب "+id+" · "+(service||ks.join("+"))+(sub?" ("+sub+")":""));pend={};$("oNote").value="";$("oOther").value="";document.querySelectorAll("[name=svc]").forEach(r=>r.checked=false);
   const b=$("sendB");b.classList.add("sent");b.innerHTML=`<span>${t("sentOk")}</span>${I("check")}<span class="ring"></span>`;
   setTimeout(()=>{b.classList.remove("sent");b.innerHTML=`<span>${t("send")}</span>${I("send")}`},2200);
   toast(t("tSent")(id),"send");if(canN&&Notification.permission==="default")Notification.requestPermission().then(ntfBar).catch(()=>{});steps();setTimeout(()=>goTo("s-req"),700);
