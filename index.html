@@ -431,6 +431,8 @@ body{background-attachment:scroll}
 
   <section id="s-req" class="slab rv">
     <h2 data-t="tReq"></h2><p class="sub" data-t="reqP"></p>
+    <div id="who" class="alert hide"><div style="flex:1"><b id="whoN"></b><span id="whoS"></span></div><button type="button" class="ghost sm" id="lgOut" data-t="lgOut"></button></div>
+    <form id="fLogin" class="card" novalidate><b data-t="lgT"></b><p class="sub" data-t="lgP"></p><div class="grid"><div><label for="lgPhone" data-t="phone"></label><input id="lgPhone" inputmode="tel" placeholder="01xxxxxxxxx" dir="ltr"></div><div><label for="lgRegNo" data-t="regNo"></label><input id="lgRegNo" inputmode="numeric" dir="ltr"></div></div><p style="margin:14px 0 0"><button class="wide" data-t="lgB"></button></p></form>
     <div id="myOrders"></div><div id="noOrd" class="empty"><span class="ib"><svg class="ic"><use href="#i-list"/></svg></span><p data-t="noOrd"></p><a class="btn" href="#fOrder" data-go="fOrder" data-t="startBtn"></a></div>
   </section>
 
@@ -481,7 +483,7 @@ body{background-attachment:scroll}
 const T={
 ar:{kick:"Pharmacists Syndicate Services",heroName:"خدمات نقابة الصيادلة",heroP:"قدّم طلبك من موبايلك في دقيقة، ادفع وارفع الإيصال، وتابع طلبك لحد ما تستلمه من أقرب فرع.",startBtn:"ابدأ طلبك",track:"متابعة طلبي",noOrd:"لسه ما قدمتش أي طلب. أول ما تقدّم، هتلاقي طلبك هنا وتتابعه خطوة بخطوة.",myReq:"طلباتي",
 formT:"قدّم طلبك",formP:"3 خطوات بسيطة، وفي الآخر اضغط إرسال.",f1:"بياناتك",f2:"الخدمة",f3:"المستندات",f2l:"اختار الخدمات",f2h:"اضغط على كل خدمة محتاجها، وتقدر تختار أكتر من واحدة.",f3l:"صور المستندات",f3h:"اضغط على المربع وارفع الصورة أو صوّرها. بترفعها مرة واحدة بس.",
-name:"الاسم بالكامل",regNo:"رقم القيد",phone:"رقم الموبايل",first:"أول مرة",renew:"تجديد",brT:"فروعنا",brP:"هتستلم طلبك من واحد من الفروع دي.",foot:"خدمات نقابة الصيادلة · متابعة الطلبات",
+name:"الاسم رباعي",regNo:"رقم القيد",phone:"رقم الموبايل",first:"أول مرة",renew:"تجديد",brT:"فروعنا",brP:"هتستلم طلبك من واحد من الفروع دي.",foot:"خدمات نقابة الصيادلة · متابعة الطلبات",
 tReq:"طلباتي",reqP:"كل طلب ووصل لحد فين.",nT:"فعّل الإشعارات",nP:"عشان يوصلك إشعار أول ما المدير يحدّث طلبك.",nOn:"تفعيل",nOk:"الإشعارات اتفعّلت",nNo:"المتصفح مش سامح بالإشعارات هنا",nTitle:"خدمات نقابة الصيادلة",nMsg:(id,st)=>`طلب رقم ${id}: ${st}`,
 gen:"سداد اشتراك النقابة العامة",sub:"سداد اشتراك النقابة الفرعية",cardG:"تجديد كارنيه عام",cardB:"تجديد كارنيه فرعي",med:"اشتراك مشروع العلاج",medFirst:"مشروع العلاج – أول مرة",medRenew:"مشروع العلاج – تجديد",other:"خدمة أخرى",
 otherPh:"اكتب الخدمة المطلوبة",note:"ملاحظة (اختياري)",chosen:"الخدمات المختارة",send:"إرسال الطلب",sentOk:"تم الإرسال",
@@ -491,7 +493,7 @@ waitCheck:"وصلنا الإيصال، وجاري مراجعته.",readyT:n=>`ط
 idCard:"البطاقة الشخصية",photo:"صورة شخصية",license:"ترخيص المزاولة",
 openMap:"افتح على الخريطة",rMine:"إيصال السداد",rUnion:"إيصال النقابة",
 tSent:n=>`تم إرسال الطلب رقم ${n}`,tUp:"جاري الرفع…",tUpOk:"تم رفع الصورة",tClosed:"تم قفل الطلب",tName:"اكتب اسمك ورقم القيد",tPhone:"اكتب رقم موبايل صحيح من 11 رقم",tSvc:"اختار الخدمة الأول",tDocs:x=>`ارفع صورة: ${x}`,editDocs:"تعديل المستندات",tOther:"اكتب الخدمة المطلوبة",tSave:"تعذر الحفظ",tImg:"الصورة دي مش شغالة",tNoUp:"رفع الصور غير متاح لحسابك",tWait:"لحظة، جاري التحميل…",
-demo:"غير متصل",tNet:"تعذر الاتصال، اتأكد من النت وحدّث الصفحة",live:"متصل",
+lgT:"مسجّل قبل كده؟",lgP:"ادخل برقم موبايلك ورقم القيد وشوف طلباتك القديمة.",lgB:"دخول",lgOut:"خروج من الحساب",tFull:"اكتب اسمك رباعي (4 أسماء) ورقم القيد",lgBad:"رقم الموبايل أو رقم القيد مش مظبوط، أو لسه ما سجلتش",lgReg:"الرقم ده متسجل قبل كده برقم قيد مختلف",since:d=>`مسجّل عندنا من ${d}`,demo:"غير متصل",tNet:"تعذر الاتصال، اتأكد من النت وحدّث الصفحة",live:"متصل",
 admin:"لوحة المدير",adminP:"كل طلبات الصيادلة متجمعة حسب رقم الموبايل.",lock:"قفل",pw:"كلمة السر",pw2:"تأكيد كلمة السر",enter:"دخول",lockT:"دخول المدير",lockP:"اكتب كلمة السر عشان تكمل.",setupT:"إنشاء كلمة سر للمدير",setupP:"أول مرة: اختار كلمة سر 6 حروف على الأقل.",saveEnter:"حفظ ودخول",
 denied:"الصفحة دي للمدير فقط",back:"الرجوع لصفحة الطلبات",search:"بحث بالاسم أو الموبايل أو القيد أو رقم الطلب",fTodo:"محتاج مني",fAll:"كل المفتوحة",fDone:"المقفولة",flowT:"مراحل الشغل (دوس على أي مرحلة تشوف طلباتها)",todoT:n=>n?`عندك ${n} طلب محتاج منك حاجة`:"مفيش حاجة محتاجاك دلوقتي",todoP:n=>n?"هتلاقيهم تحت، وكل طلب مكتوب عليه المطلوب منك بالظبط.":"لما يجي طلب جديد هيظهر هنا على طول.",
 fl:[["حدد المبلغ","طلبات جديدة، اكتب المبلغ وابعته"],["طابق السكرين","الصيدلي دفع، ارفع السكرين بتاعك"],["اختار الفرع","الطلب خلص، قول هيستلم منين"],["مستني الاستلام","دوس استلم أول ما ييجي ياخده"]],
@@ -515,7 +517,7 @@ waitCheck:"Receipt received — being verified.",readyT:n=>`Request ${n} is read
 idCard:"National ID",photo:"Personal photo",license:"Practice license",
 openMap:"Open in Maps",rMine:"Payment receipt",rUnion:"Syndicate receipt",
 tSent:n=>`Request ${n} submitted`,tUp:"Uploading…",tUpOk:"Photo uploaded",tClosed:"Request closed",tName:"Enter your name and reg. no.",tPhone:"Enter a valid 11-digit mobile number",tSvc:"Choose a service first",tDocs:x=>`Please upload: ${x}`,editDocs:"Edit documents",tOther:"Describe the service you need",tSave:"Couldn't save",tImg:"That image can't be read",tNoUp:"Uploads aren't available for your account",tWait:"One moment, loading…",
-demo:"Offline",tNet:"Couldn't connect. Check your connection and reload.",live:"Connected",
+lgT:"Already registered?",lgP:"Sign in with your mobile and reg. no. to see your past requests.",lgB:"Sign in",lgOut:"Sign out",tFull:"Enter your full name (4 names) and reg. no.",lgBad:"Wrong mobile or reg. no., or not registered yet",lgReg:"This mobile is registered with a different reg. no.",since:d=>`Registered since ${d}`,demo:"Offline",tNet:"Couldn't connect. Check your connection and reload.",live:"Connected",
 admin:"Manager dashboard",adminP:"Every pharmacist's requests, grouped by mobile number.",lock:"Lock",pw:"Password",pw2:"Confirm password",enter:"Sign in",lockT:"Manager sign-in",lockP:"Enter the password to continue.",setupT:"Set a manager password",setupP:"First time: choose a password of at least 6 characters.",saveEnter:"Save and sign in",
 denied:"This page is for the manager only",back:"Back to requests",search:"Search name, mobile, reg. no. or request no.",fTodo:"Needs me",fAll:"All open",fDone:"Closed",flowT:"Work stages (tap a stage to see its requests)",todoT:n=>n?`${n} request${n>1?"s":""} need${n>1?"":"s"} you`:"Nothing needs you right now",todoP:n=>n?"They're below, each says exactly what to do.":"New requests will show up here right away.",
 fl:[["Set the amount","New requests: enter the amount and send"],["Match screenshots","Paid: upload your screenshot"],["Pick a branch","Done: choose where it's collected"],["Awaiting pickup","Tap collected when they pick it up"]],
@@ -585,6 +587,40 @@ async function saveRec(id,rec){
   try{await db.doc("members/"+id).set(rec)}catch(e){logErr("save: "+e.message);toast(t("tSave")+": "+e.message,"lock")}
 }
 const saveMe=rec=>saveRec(uid,rec);
+/* ----- حساب الصيدلي: رقم الموبايل + رقم القيد ----- */
+const digits=v=>String(v).replace(/[\u0660-\u0669\u06F0-\u06F9]/g,d=>d.charCodeAt(0)&15);
+const phoneOf=v=>digits(v).replace(/\D/g,""),regOf=v=>digits(v).replace(/\s/g,"");
+const fullName=v=>v.trim().split(/\s+/).length>=4;
+const acctOf=p=>p+"@dk-pharma-df013.firebaseapp.com";
+const signedPhone=()=>db&&window.firebase?.auth().currentUser?.email?.split("@")[0]||"";
+const sinceOf=r=>r?.since||Math.min(...Object.values(r?.orders||{}).map(o=>o.created),Date.now());
+let unsubMe=null,busy=false;
+function watchMe(){unsubMe?.();unsubMe=db.doc("members/"+uid).onSnapshot(s=>{me=s.exists?s.data():null;ready=true;render();watchOrders();enterAdmin()},()=>{toast(t("tNet"),"lock")})}
+async function useUser(id){uid=id;const s=await db.doc("members/"+id).get();me=s.exists?s.data():null;filled=false;watchMe()}
+async function signAs(phone,reg,create){
+  const A=firebase.auth(),cur=A.currentUser,email=acctOf(phone),pass="dkph-"+reg;
+  if(cur.email===email){if(me?.reg&&regOf(me.reg)!==reg)throw{code:"auth/invalid-credential"};return}
+  if(cur.isAnonymous&&me&&me.phone===phone&&regOf(me.reg)===reg)create=true;
+  unsubMe?.();unsubMe=null;
+  try{
+    if(!create)await A.signInWithEmailAndPassword(email,pass);
+    else try{
+      if(cur.isAnonymous&&(!me?.phone||me.phone===phone))await cur.linkWithCredential(firebase.auth.EmailAuthProvider.credential(email,pass));
+      else await A.createUserWithEmailAndPassword(email,pass);
+    }catch(e){if(!/already-in-use/.test(e.code))throw e;await A.signInWithEmailAndPassword(email,pass)}
+  }finally{await useUser(A.currentUser.uid)}
+}
+const authMsg=(e,k)=>/invalid-credential|wrong-password|user-not-found|invalid-login/.test(e.code)?t(k):t("tSave")+": "+(e.code||e.message);
+/* صور اترفعت قبل الدخول بتتنقل للحساب */
+async function moveDocs(carry){
+  const out={};
+  for(const [k,v] of Object.entries(carry)){
+    if(!v?.file||v.file.startsWith(uid+"/")){out[k]=v;continue}
+    const data=FC.get(v.file);if(!data)continue;
+    const key=uid+"/"+v.file.split("/")[1];await fileRef(key).set({data,at:Date.now()});FC.set(key,data);out[k]={file:key};
+  }
+  return out;
+}
 function shrink(file,max){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=img.width*k;c.height=img.height*k;c.getContext("2d").drawImage(img,0,0,c.width,c.height);c.toBlob(b=>{URL.revokeObjectURL(img.src);b?res(b):rej(new Error(t("tImg")))},"image/jpeg",.8)};img.onerror=()=>rej(new Error(t("tImg")));img.src=URL.createObjectURL(file)})}
 const FC=new Map(),asked=new Set();
 const fileRef=k=>{const [o,f]=k.split("/");return db.doc("members/"+o+"/files/"+f)};
@@ -634,6 +670,8 @@ function payBox(o){const m=o.payMethod;return `<div class="amount"><span class="
 function payTiles(o){const T=[["pay","payReceipt",o.payMethod==="cash"?"shotCash":"shotPay","image"]];
   return T.map(([k,f,l,ic],i)=>{const s=src(o[f]);return `<label class="dtile${s?" has":""}"><input type="file" accept="image/*" data-up="${k}:${esc(o.id)}" aria-label="${esc(t(l))}">${s?`<img src="${esc(s)}" alt=""><span class="okb">${I("check")}</span><span class="cap">${t(l)}<small style="color:#dff7ea">${t("change")}</small></span>`:`<span class="ti">${I(ic)}</span><b class="n2">${i+1}</b>${t(l)}<small>${t("tapUp")}</small>`}</label>`}).join("")}
 function renderPh(){
+  const sp=signedPhone();$("who").classList.toggle("hide",!sp);$("fLogin").classList.toggle("hide",!!sp);
+  if(sp){$("whoN").textContent=me?.name||sp;$("whoS").textContent=" · "+t("since")(fmt(sinceOf(me)))}
   if(me&&!filled){filled=true;for(const [id,v] of [["rName",me.name],["rReg",me.reg],["rPhone",me.phone]])if(!$(id).value&&v)$(id).value=v}
   const docs={...(me?.docs||{}),...pend};
   $("docs").innerHTML=DOCS.map(([k,ic])=>{const s=src(docs[k]);return `<label class="dtile${s?" has":""}"><input type="file" accept="image/*" data-up="doc:${k}" aria-label="${esc(t(k))}">${s?`<img src="${esc(s)}" alt=""><span class="okb">${I("check")}</span><span class="cap">${t(k)}<small style="color:#dff7ea">${t("change")}</small></span>`:`<span class="ti">${I(ic)}</span>${t(k)}<small>${t("tapUp")}</small>`}</label>`}).join("");
@@ -656,8 +694,8 @@ function renderPh(){
 }
 function svcVals(){return [...document.querySelectorAll("[name=svc]:checked")].map(x=>x.value==="med"?document.querySelector("[name=med]:checked").value:x.value)}
 function steps(){
-  const ph=$("rPhone").value.replace(/\D/g,""),v=svcVals();
-  const s1=!!($("rName").value.trim()&&$("rReg").value.trim()&&/^01\d{9}$/.test(ph));
+  const ph=phoneOf($("rPhone").value),v=svcVals();
+  const s1=!!(fullName($("rName").value)&&$("rReg").value.trim()&&/^01\d{9}$/.test(ph));
   const s2=!!v.length&&(!v.includes("other")||!!$("oOther").value.trim());
   const docs={...(me?.docs||{}),...pend},s3=DOCS.every(([k])=>src(docs[k]));
   const D=[s1,s2,s3],cur=D.indexOf(false);
@@ -781,18 +819,25 @@ $("ntfOn").onclick=async()=>{try{const r=await Notification.requestPermission();
 $("lang").onclick=()=>{L=L==="ar"?"en":"ar";ls.set("masar-lang",L);applyLang()};
 addEventListener("hashchange",()=>{render();enterAdmin();scrollTo({top:0,behavior:"smooth"})});
 $("fOrder").addEventListener("input",steps);$("fOrder").addEventListener("change",steps);
-$("fOrder").onsubmit=e=>{e.preventDefault();
-  if(!ready)return toast(t("tWait"),"clock");
-  const name=$("rName").value.trim(),reg=$("rReg").value.trim(),phone=$("rPhone").value.replace(/\D/g,"");
-  if(!name||!reg){$(name?"rReg":"rName").focus();return toast(t("tName"),"user")}
+$("fOrder").onsubmit=async e=>{e.preventDefault();
+  if(!ready||busy)return toast(t("tWait"),"clock");
+  const name=$("rName").value.trim().replace(/\s+/g," "),reg=regOf($("rReg").value),phone=phoneOf($("rPhone").value);
+  if(!fullName(name)||!reg){$(fullName(name)?"rReg":"rName").focus();return toast(t("tFull"),"user")}
   if(!/^01\d{9}$/.test(phone)){$("rPhone").focus();return toast(t("tPhone"),"phone")}
   const ks=svcVals();if(!ks.length){goTo("tiles");return toast(t("tSvc"),"list")}
   const other=ks.includes("other")?$("oOther").value.trim():"";if(ks.includes("other")&&!other){$("oOther").focus();return toast(t("tOther"),"pen")}
   const list=ks.map(k=>SV.find(x=>x.k===k));
   const service=list.map(x=>x.k==="other"?other:(x.ar||"")+(list.length>1&&x.sub?" ("+x.sub+")":"")).join(" + "),sub=list.length>1?"":list[0].sub||"";
-  const dd={...(me?.docs||{}),...pend},miss=DOCS.filter(([x])=>!src(dd[x]));if(miss.length){goTo("docs");return toast(t("tDocs")(miss.map(([x])=>t(x)).join("، ")),"image")}
+  const note=$("oNote").value.trim();busy=true;
+  try{
+    const carry={...(me?.phone===phone?me.docs:{}),...pend};for(const v of Object.values(carry))if(v?.file&&!FC.has(v.file)){const d=(await fileRef(v.file).get()).data()?.data;if(d)FC.set(v.file,d)}
+    await signAs(phone,reg,true);
+    pend=await moveDocs(carry);
+  }catch(err){busy=false;logErr("login: "+(err.code||err.message));return toast(authMsg(err,"lgReg"),"lock")}
+  busy=false;
+  const dd={...(me?.docs||{}),...pend},miss=DOCS.filter(([x])=>!src(dd[x]));if(miss.length){renderPh();goTo("docs");return toast(t("tDocs")(miss.map(([x])=>t(x)).join("، ")),"image")}
   const base=me||{orders:{},docs:{}};let id=newId();while(base.orders?.[id])id=newId();
-  saveMe({...base,name,reg,phone,docs:{...base.docs,...pend},orders:{...base.orders,[id]:{id,svc:ks.join("+"),svcs:ks,other,service,sub,note:$("oNote").value.trim(),status:1,created:Date.now()}}});
+  saveMe({...base,since:base.since||sinceOf(base),name,reg,phone,docs:{...base.docs,...pend},orders:{...base.orders,[id]:{id,svc:ks.join("+"),svcs:ks,other,service,sub,note,status:1,created:Date.now()}}});
   logEv("قدّم طلب "+id+" · "+(service||ks.join("+"))+(sub?" ("+sub+")":""));pend={};$("oNote").value="";$("oOther").value="";document.querySelectorAll("[name=svc]").forEach(r=>r.checked=false);
   const b=$("sendB");b.classList.add("sent");b.innerHTML=`<span>${t("sentOk")}</span>${I("check")}<span class="ring"></span>`;
   setTimeout(()=>{b.classList.remove("sent");b.innerHTML=`<span>${t("send")}</span>${I("send")}`},2200);
@@ -837,6 +882,20 @@ $("fLock").onsubmit=async e=>{e.preventDefault();if(!ready)return toast(t("tWait
   catch(err){return toast(err.code==="permission-denied"?t("pwWrong"):t("tSave")+": "+err.message,"lock")}
   $("pw").value="";ss.set("masar-admin","1");admin.state="open";enterAdmin();toast(t("hiMgr"),"user");
 };
+$("fLogin").onsubmit=async e=>{e.preventDefault();
+  if(!ready||busy)return toast(t("tWait"),"clock");
+  const phone=phoneOf($("lgPhone").value),reg=regOf($("lgRegNo").value);
+  if(!/^01\d{9}$/.test(phone)||!reg)return toast(t("lgBad"),"phone");
+  busy=true;
+  try{await signAs(phone,reg,false);for(const [id,v] of [["rName",me?.name],["rReg",me?.reg],["rPhone",me?.phone]])$(id).value=v||"";filled=true;pend={};$("lgRegNo").value="";render();steps();logEv("دخل على حسابه");toast(t("since")(fmt(sinceOf(me))),"user")}
+  catch(err){toast(authMsg(err,"lgBad"),"lock")}
+  busy=false;
+};
+$("lgOut").onclick=async()=>{if(busy)return;busy=true;
+  unsubMe?.();unsubMe=null;pend={};for(const i of ["rName","rReg","rPhone","lgPhone","lgRegNo"])$(i).value="";
+  try{const A=firebase.auth();await A.signOut();await useUser((await A.signInAnonymously()).user.uid);filled=true;render();steps()}catch(err){toast(t("tNet"),"lock")}
+  busy=false;
+};
 $("lockNow").onclick=async()=>{ss.set("masar-admin",null);admin.state="locked";admin.sub?.();admin.sub=null;all={};render();try{await db.doc("admins/"+uid).delete()}catch{}};
 $("mSearch").oninput=renderMg;
 const setF=v=>{const o=$("mFilter");if(![...o.options].some(x=>x.value===v))o.add(new Option(v,v));o.value=v;renderMg()};
@@ -858,7 +917,7 @@ const addScript=u=>new Promise((res,rej)=>{const e=document.createElement("scrip
   }catch(e){db=null;toast(t("tNet"),"lock");return}
   flushErr();countVisit();
   $("mode").classList.add("live");$("mode").lastChild.textContent=t("live");
-  db.doc("members/"+uid).onSnapshot(s=>{me=s.exists?s.data():null;ready=true;render();watchOrders();enterAdmin()},()=>{toast(t("tNet"),"lock")});
+  watchMe();
 })();
 }
 </script>
